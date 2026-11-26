@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国際社会と文化 後期中間試験 模擬テスト（全50問）</title>
+<style>
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    line-height: 1.9;
+    color: #333;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  }
+  h1 {
+    font-size: 1.5rem;
+    color: #1a365d;
+    border-bottom: 3px solid #2b6cb0;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+  .meta-info {
+    background: #ebf8ff;
+    border-left: 4px solid #3182ce;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+    border-radius: 0 6px 6px 0;
+  }
+  .section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #cbd5e0;
+  }
+  h2 {
+    font-size: 1.15rem;
+    color: #2c5282;
+    background: #edf2f7;
+    padding: 8px 14px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+  }
+  .word-bank {
+    background: #f7fafc;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+  }
+  .word-bank-title {
+    font-weight: bold;
+    color: #2d3748;
+    margin-bottom: 6px;
+  }
+  .word-tag {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #a0aec0;
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin: 3px 4px 3px 0;
+    font-size: 0.85rem;
+    color: #2d3748;
+  }
+  select.blank-select {
+    font-size: 0.95rem;
+    padding: 3px 6px;
+    margin: 0 4px;
+    border: 1.5px solid #4a5568;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #1a202c;
+    cursor: pointer;
+    vertical-align: middle;
+    max-width: 240px;
+  }
+  select.blank-select:focus {
+    outline: none;
+    border-color: #3182ce;
+    box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.2);
+  }
+  select.correct {
+    border-color: #38a169;
+    background-color: #f0fff4;
+    color: #22543d;
+    font-weight: bold;
+  }
+  select.incorrect {
+    border-color: #e53e3e;
+    background-color: #fff5f5;
+    color: #742a2a;
+    font-weight: bold;
+  }
+  .answer-hint {
+    display: none;
+    font-size: 0.85rem;
+    color: #e53e3e;
+    font-weight: bold;
+    margin-left: 4px;
+    background: #fff5f5;
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid #feb2b2;
+  }
+  .controls {
+    position: sticky;
+    bottom: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .btn-group {
+    display: flex;
+    gap: 10px;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  #grade-btn {
+    background-color: #2b6cb0;
+    color: white;
+  }
+  #grade-btn:hover {
+    background-color: #2c5282;
+  }
+  #reset-btn {
+    background-color: #e2e8f0;
+    color: #2d3748;
+  }
+  #reset-btn:hover {
+    background-color: #cbd5e0;
+  }
+  #score-display {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #1a365d;
+  }
+  @media (max-width: 600px) {
+    .container { padding: 18px 16px; }
+    select.blank-select { max-width: 180px; font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>「国際社会と文化」後期中間試験 模擬テスト（全50問）</h1>
+  <div class="meta-info">
+    <strong>試験形式：</strong>選択問題（1問2点 × 50問 ＝ 100点満点）<br>
+    <strong>対策ポイント：</strong>お知らせプリントの下線人物名・重要用語をすべて網羅しています。各パートの語群から最も適切な語句を選択し、最後に「採点する」を押してください。
+  </div>
+
+  <div id="quiz-container"></div>
+
+  <div class="controls">
+    <div class="btn-group">
+      <button id="grade-btn" onclick="gradeQuiz()">採点する</button>
+      <button id="reset-btn" onclick="resetQuiz()">リセット</button>
+    </div>
+    <div id="score-display">未採点（全50問）</div>
+  </div>
+</div>
+
+<script>
+const quizData = [
+  {
+    title: "第1部：国家の定義と中世議会の成立（1〜12）",
+    words: [
+      "M・ウェーバー", "物理的暴力装置", "支配の正統性", "ハーバーマス",
+      "理想的発話状況", "話す場所", "レーン（レーエン）制", "マグナカルタ",
+      "模範議会", "二院制", "貴族院", "庶民院"
+    ],
+    items: [
+      { id: 1, before: "ドイツの社会学者", answer: "M・ウェーバー", after: "は、国家を「一定の領域内で正当な" },
+      { id: 2, before: "", answer: "物理的暴力装置", after: "の独占を要求する人間共同体」と定義し、人々が支配に従う根拠である" },
+      { id: 3, before: "", answer: "支配の正統性", after: "を「伝統的」「合法的」「カリスマ的」の三類型に分類した。これに対し、現代の思想家" },
+      { id: 4, before: "", answer: "ハーバーマス", after: "は、権力や強制ではなく自由な対話によって合意を形成する「" },
+      { id: 5, before: "", answer: "理想的発話状況", after: "」の成立を重視した。そもそも議会（parliament）の原義はフランス語の parler であり、日本語で「" },
+      { id: 6, before: "", answer: "話す場所", after: "」を意味する。<br>中世ヨーロッパの封建国家では、主君と家臣が土地を媒介に結ばれる" },
+      { id: 7, before: "", answer: "レーン（レーエン）制", after: "が敷かれたが、これが強力に定着したフランスでは王権による中央集権化が進んだ。一方でイングランドでは王権が弱体で貴族の勢力が相対的に強く、1215年には王の権力を法で制限する" },
+      { id: 8, before: "", answer: "マグナカルタ", after: "を認めさせ、1295年には聖職者・貴族に加えて騎士や市民も参加する" },
+      { id: 9, before: "", answer: "模範議会", after: "が開かれた。やがて身分ごとに議会が分かれる" },
+      { id: 10, before: "", answer: "二院制", after: "が成立し、聖職者と貴族が集まる" },
+      { id: 11, before: "", answer: "貴族院", after: "と、騎士と市民が集まる" },
+      { id: 12, before: "", answer: "庶民院", after: "へと発展した。" }
+    ]
+  },
+  {
+    title: "第2部：宗教改革とテューダー朝の絶対王政（13〜21）",
+    words: [
+      "ばら戦争", "コンフェッショナリズム", "ジャン・ボダン", "ヘンリ8世",
+      "国王至上法", "主教制", "中道路線（via media）", "ピューリタン", "プレズビテリアン"
+    ],
+    items: [
+      { id: 13, before: "15世紀後半の", answer: "ばら戦争", after: "によって有力な貴族が没落したことで、イングランドでは中央集権化が進み、テューダー朝が成立した。<br>16世紀にルターやカルヴァンによる宗教改革が始まると、ヨーロッパは宗派ごとに国家が対立する" },
+      { id: 14, before: "", answer: "コンフェッショナリズム", after: "の時代へと突入した。宗教内乱（ユグノー戦争）に揺れるフランスでは、思想家の" },
+      { id: 15, before: "", answer: "ジャン・ボダン", after: "が主権論を唱え、宗教対立を超越する国家の最高権力の必要性を説いた。<br>イングランドでは、国王" },
+      { id: 16, before: "", answer: "ヘンリ8世", after: "が自らの離婚問題を機にローマ教皇と決裂し、1534年に" },
+      { id: 17, before: "", answer: "国王至上法", after: "を制定してイギリス国教会を創設した。国教会は組織の制度としてカトリックと同じ" },
+      { id: 18, before: "", answer: "主教制", after: "を維持しつつ、広く信仰を集めるために外面（儀式）を重視し、カトリックとプロテスタントの中間を採用する「" },
+      { id: 19, before: "", answer: "中道路線（via media）", after: "」をとった。しかし、この妥協的な改革に不満を持つ厳格なプロテスタント勢力として、イングランドでは" },
+      { id: 20, before: "", answer: "ピューリタン", after: "が、スコットランドでは長老派を意味する" },
+      { id: 21, before: "", answer: "プレズビテリアン", after: "が台頭した。" }
+    ]
+  },
+  {
+    title: "第3部：イギリス革命（ピューリタン革命）（22〜38）",
+    words: [
+      "ジェイムズ1世", "王権神授説", "ガイ・フォークス", "火薬陰謀事件",
+      "チャールズ1世", "権利の請願", "ロード・ストラッフォード体制", "主教戦争",
+      "短期議会", "長期議会", "キャバリエ", "ラウンドヘッド",
+      "三王国戦争", "クロムウェル", "鉄騎隊", "独立派", "護国卿"
+    ],
+    items: [
+      { id: 22, before: "エリザベス1世の死によりテューダー朝が断絶すると、スコットランド王（6世）を兼ねるステュアート家の", answer: "ジェイムズ1世", after: "が即位した。彼は「王権は神から直接授けられた」とする" },
+      { id: 23, before: "", answer: "王権神授説", after: "を唱えてイギリス国教会を強要したため、カトリック教徒と激しく対立し、1605年には" },
+      { id: 24, before: "", answer: "ガイ・フォークス", after: "らが議事堂の爆破を企てる「" },
+      { id: 25, before: "", answer: "火薬陰謀事件", after: "」が発生した。<br>次の国王" },
+      { id: 26, before: "", answer: "チャールズ1世", after: "も専制政治を続けたため、1628年に議会は「" },
+      { id: 27, before: "", answer: "権利の請願", after: "」を提出して承認させた。しかし王は翌年議会を解散し、側近に政治を任せる「" },
+      { id: 28, before: "", answer: "ロード・ストラッフォード体制", after: "」を敷いた。その後、スコットランドに国教会を強制しようとして反乱である" },
+      { id: 29, before: "", answer: "主教戦争", after: "が起きると、戦費調達のために1640年に議会を召集したがわずか3週間で解散し（" },
+      { id: 30, before: "", answer: "短期議会", after: "）、同年に再び召集した" },
+      { id: 31, before: "", answer: "長期議会", after: "で議会派と決定的に対立した。<br>1642年、王党派（" },
+      { id: 32, before: "", answer: "キャバリエ", after: "）と議会派（" },
+      { id: 33, before: "", answer: "ラウンドヘッド", after: "）による内乱（ピューリタン革命・" },
+      { id: 34, before: "", answer: "三王国戦争", after: "）が勃発した。議会派の指導者" },
+      { id: 35, before: "", answer: "クロムウェル", after: "は精鋭の「" },
+      { id: 36, before: "", answer: "鉄騎隊", after: "」を率いて王党派を破り、さらに議会派内部の穏健な長老派を追放して、" },
+      { id: 37, before: "", answer: "独立派", after: "や急進的な平等派（水平派）の圧力のもと1649年に国王を処刑した。共和制となったイギリスで、彼は「" },
+      { id: 38, before: "", answer: "護国卿", after: "」に就任して軍事独裁を行った。" }
+    ]
+  },
+  {
+    title: "第4部：議会主権の確立と「財政＝軍事国家」（39〜50）",
+    words: [
+      "チャールズ2世", "騎士派議会", "ドーヴァーの密約", "ジェームズ2世",
+      "ウィッグ党", "メアリ2世", "オラニエ公ウィレム", "権利章典",
+      "議会主権", "第一大蔵卿", "ウォルポール", "七年戦争"
+    ],
+    items: [
+      { id: 39, before: "共和制の混乱を経て、1660年に亡命先のフランスから", answer: "チャールズ2世", after: "が帰国して王政復古が実現した。王党派中心の「" },
+      { id: 40, before: "", answer: "騎士派議会", after: "」が開かれる一方、国王はフランス王ルイ14世と秘密裏に「" },
+      { id: 41, before: "", answer: "ドーヴァーの密約", after: "」を結び、カトリックの復活を企てた。そのため、カトリック教徒の王弟" },
+      { id: 42, before: "", answer: "ジェームズ2世", after: "の即位を阻止しようとする王位継承排除法案危機が起き、議会には" },
+      { id: 43, before: "", answer: "ウィッグ党", after: "とトーリー党という二大政党が生まれた。<br>即位した新王がカトリックを優遇すると、両党は手を組んで1688年にオランダから王の娘" },
+      { id: 44, before: "", answer: "メアリ2世", after: "とその夫である" },
+      { id: 45, before: "", answer: "オラニエ公ウィレム", after: "（ウィリアム3世）を招聘し、無血で王を追放する名誉革命を起こした。翌年、新国王夫妻が" },
+      { id: 46, before: "", answer: "権利章典", after: "を承認したことで、法と議会が王に優越する" },
+      { id: 47, before: "", answer: "議会主権", after: "が確立した。<br>1714年にドイツからジョージ1世を迎えてハノーヴァー朝が始まると、英語を話せない王は閣議に出席しなくなり、閣議の主催者である「" },
+      { id: 48, before: "", answer: "第一大蔵卿", after: "」が実質的な首相となった。初代首相" },
+      { id: 49, before: "", answer: "ウォルポール", after: "のもとで議院内閣制が成立し、「王は君臨すれども統治せず」の原則が定着した。<br>また、18世紀のイギリスは、大同盟戦争や「初の世界大戦」とも言われる" },
+      { id: 50, before: "", answer: "七年戦争", after: "などの対外戦争を戦い抜くため、1694年に国債発行銀行としてイングランド銀行を設立し、官僚制を備えた強力な「財政＝軍事国家」へと変貌していった（この戦争政策に対し、大地主・大貴族のコート派は賛成し、地方の中小地主のカントリー派は反対した）。" }
+    ]
+  }
+];
+
+function shuffleArray(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function renderQuiz() {
+  const container = document.getElementById("quiz-container");
+  container.innerHTML = "";
+
+  quizData.forEach((sec) => {
+    const secDiv = document.createElement("div");
+    secDiv.className = "section";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = sec.title;
+    secDiv.appendChild(h2);
+
+    const wbDiv = document.createElement("div");
+    wbDiv.className = "word-bank";
+    const wbTitle = document.createElement("div");
+    wbTitle.className = "word-bank-title";
+    wbTitle.textContent = `【語群（全${sec.words.length}語）】`;
+    wbDiv.appendChild(wbTitle);
+
+    const shuffledWords = shuffleArray(sec.words);
+    shuffledWords.forEach((w) => {
+      const span = document.createElement("span");
+      span.className = "word-tag";
+      span.textContent = w;
+      wbDiv.appendChild(span);
+    });
+    secDiv.appendChild(wbDiv);
+
+    const p = document.createElement("p");
+    let htmlStr = "";
+    sec.items.forEach((item) => {
+      let optionsHtml = `<option value="">（ ${item.id} ）を選択</option>`;
+      shuffledWords.forEach((w) => {
+        optionsHtml += `<option value="${w}">${w}</option>`;
+      });
+      htmlStr += `${item.before}<select id="q-${item.id}" class="blank-select" data-answer="${item.answer}">${optionsHtml}</select><span id="hint-${item.id}" class="answer-hint">正解: ${item.answer}</span>${item.after}`;
+    });
+    p.innerHTML = htmlStr;
+    secDiv.appendChild(p);
+
+    container.appendChild(secDiv);
+  });
+}
+
+function gradeQuiz() {
+  let correctCount = 0;
+  const total = 50;
+
+  for (let i = 1; i <= total; i++) {
+    const select = document.getElementById(`q-${i}`);
+    const hint = document.getElementById(`hint-${i}`);
+    const userAns = select.value;
+    const correctAns = select.getAttribute("data-answer");
+
+    select.classList.remove("correct", "incorrect");
+    if (userAns === correctAns) {
+      select.classList.add("correct");
+      hint.style.display = "none";
+      correctCount++;
+    } else {
+      select.classList.add("incorrect");
+      hint.style.display = "inline-block";
+    }
+  }
+
+  const score = correctCount * 2;
+  const scoreDisplay = document.getElementById("score-display");
+  scoreDisplay.textContent = `得点：${score}点 / 100点（${correctCount} / ${total}問正解）`;
+}
+
+function resetQuiz() {
+  renderQuiz();
+  document.getElementById("score-display").textContent = "未採点（全50問）";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
